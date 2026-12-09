@@ -48,11 +48,13 @@ struct SSHContext {
 
     /// scp arguments in legacy (-O) protocol mode: dropbear implements SCP natively,
     /// and macOS OpenSSH defaults to SFTP which a minimal dropbear may not serve.
-    func scpArguments(local: String, remoteDirectory: String) -> [String] {
+    /// remoteTarget is the full remote path (append "/" yourself to keep the
+    /// local basename; pass an exact file path to rename on arrival).
+    func scpArguments(local: String, remoteTarget: String) -> [String] {
         // No -q: it also silences ssh's own diagnostics, leaving only "lost connection".
         ["-O", "-P", "\(port)", "-i", keyPath]
             + commonOptions
-            + [local, "\(destination):\(remoteDirectory)/"]
+            + [local, "\(destination):\(remoteTarget)"]
     }
 
     func rsyncArguments(local: String, remote: String) -> [String] {
@@ -197,7 +199,7 @@ enum Shipper {
         let tempName = "kb-" + UUID().uuidString.lowercased().prefix(8) + (ext.isEmpty ? "" : ".\(ext)")
         let tempRemote = remoteDir.hasSuffix("/") ? remoteDir + tempName : remoteDir + "/" + tempName
 
-        let scp = await Shell.run("/usr/bin/scp", context.scpArguments(local: file.path, remoteDirectory: remoteDir))
+        let scp = await Shell.run("/usr/bin/scp", context.scpArguments(local: file.path, remoteTarget: tempRemote))
         log += "\n" + scp.combined
         guard scp.ok else {
             return .failure(SSHContext.friendlyError(scp.combined, host: context.host, port: context.port))
