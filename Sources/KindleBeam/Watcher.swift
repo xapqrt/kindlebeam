@@ -133,8 +133,7 @@ final class DropWatcher {
             checkStability(candidates: current.filter { newPaths.contains($0.path) })
         }
 
-        known.formIntersection(currentPaths)
-        known.formUnion(currentPaths)
+        known = currentPaths
     }
 
     /// Waits until each candidate's size/mtime is unchanged for ~1s (or 8s elapses).
