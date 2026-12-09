@@ -62,7 +62,7 @@ ssh-keygen -t ed25519 -N '' -f ~/.ssh/kindlebeam_ed25519 -C kindlebeam@mac
 cat ~/.ssh/kindlebeam_ed25519.pub      # public key only
 ```
 
-Public key: `/Users/xapqrt/.ssh/kindlebeam_ed25519.pub`
+The public key lives at `~/.ssh/kindlebeam_ed25519.pub`. Paste that line into KOReader.
 
 Authorise it on the Kindle: KOReader → **Tools → SSH server → authorize key** and
 paste the line above (KOReader stores it in
