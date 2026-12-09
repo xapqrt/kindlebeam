@@ -172,7 +172,7 @@ enum PayloadSync {
             let tempPath = parentDir + "/" + tempName
 
             let scp = await Shell.run("/usr/bin/scp",
-                                      context.scpArguments(local: file.localURL.path, remoteTarget: parentDir + "/"),
+                                      context.scpArguments(local: file.localURL.path, remoteTarget: tempPath),
                                       timeout: 600)
             logText += "\n" + scp.combined
             guard scp.ok else {
